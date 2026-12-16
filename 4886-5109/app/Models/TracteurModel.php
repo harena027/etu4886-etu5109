@@ -36,18 +36,16 @@ class TracteurModel
         ]);
     }
 
-    public function ajouterIntervention(int $id_chauffeur, int $id_tracteur, string $parcelle,int $ha, string $date_debut,String $date_fin, int $recette, int $gasoil ): void
+    public function ajouterIntervention(int $id_chauffeur, int $id_tracteur, string $parcelle,int $ha, int $recette, int $gasoil ): void
     {
-        $stmt = $this->db->prepare('INSERT INTO intervention (id_chauffeur, id_tracteur, parcelle , hectare, date_debut, date_fin,recette,gasoille) VALUES (:id_chauffeur, :id_tracteur, :parcelle , :ha,strftime("%d/%m/%Y",:date_debut),strftime("%d/%m/%Y",:date_fin), :recette, :gasoille)');
+        $stmt = $this->db->prepare('INSERT INTO intervention (id_chauffeur, id_tracteur, parcelle ,hectare ,recette ,gasoille) VALUES (?,?,?,?,?,?)');
         $stmt->execute([
-            ':id_chauffeur'=> $id_chauffeur, 
-            ':id_tracteur'=> $id_tracteur, 
-            ':parcelle '=> $parcelle, 
-            ':ha'=> $ha, 
-            ':date_debut'=> $date_debut, 
-            ':date_fin'=> $date_fin, 
-            ':recette'=> $recette, 
-            ':gasoille'=> $gasoil
+            $id_chauffeur, 
+            $id_tracteur, 
+            $parcelle, 
+            $ha, 
+            $recette, 
+            $gasoil
 
         ]);
     }

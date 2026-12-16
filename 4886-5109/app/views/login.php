@@ -1,4 +1,4 @@
-<?php ob_start(); ?>
+
 <h1>Connexion</h1>
 <?php if (!empty($error)): ?><p style="color:#b00"><?= htmlspecialchars($error) ?></p><?php endif; ?>
 <form method="post" action="/login">
@@ -7,4 +7,4 @@
   <button>Se connecter</button>
   
 </form>
-<?php $content = ob_get_clean(); include __DIR__ . '/layout.php'; ?>
+
